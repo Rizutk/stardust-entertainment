@@ -20,9 +20,18 @@ const supabaseClient = supabase.createClient(
 // ======================================
 
 const auditionForm = document.getElementById("auditionForm");
-const auditionConfirmation = document.getElementById("auditionConfirmation");
-const confirmationSummary = document.getElementById("confirmationSummary");
-const submitAnotherBtn = document.getElementById("submitAnotherBtn");
+
+const auditionConfirmation = document.getElementById(
+    "auditionConfirmation"
+);
+
+const confirmationSummary = document.getElementById(
+    "confirmationSummary"
+);
+
+const submitAnotherBtn = document.getElementById(
+    "submitAnotherBtn"
+);
 
 
 // ======================================
@@ -32,6 +41,11 @@ const submitAnotherBtn = document.getElementById("submitAnotherBtn");
 auditionForm.addEventListener("submit", async function(event) {
 
     event.preventDefault();
+
+
+    // ======================================
+    // VALIDATE FORM
+    // ======================================
 
     if (!auditionForm.checkValidity()) {
         auditionForm.reportValidity();
@@ -47,6 +61,11 @@ auditionForm.addEventListener("submit", async function(event) {
         return;
     }
 
+
+    // ======================================
+    // COLLECT CHARACTER SKILLS
+    // ======================================
+
     const selectedSkills = Array.from(
         document.querySelectorAll('input[name="skills"]:checked')
     ).map(skill => skill.value);
@@ -57,16 +76,27 @@ auditionForm.addEventListener("submit", async function(event) {
     // ======================================
 
     const application = {
+
         creator_name: document.getElementById("creatorName").value.trim(),
+
         creator_email: document.getElementById("creatorEmail").value.trim(),
+
         oc_name: document.getElementById("ocName").value.trim(),
+
         age_range: document.getElementById("ageRange").value,
+
         nationality: document.getElementById("nationality").value.trim(),
+
         category: selectedCategory.value,
+
         skills: selectedSkills,
+
         character_lore: document.getElementById("characterLore").value.trim(),
+
         reference_link: document.getElementById("referenceLink").value.trim(),
+
         creator_message: document.getElementById("creatorMessage").value.trim()
+
     };
 
 
@@ -74,8 +104,8 @@ auditionForm.addEventListener("submit", async function(event) {
     // SUBMIT BUTTON
     // ======================================
 
-    const submitButton = auditionForm.querySelector(
-        'button[type="submit"]'
+    const submitButton = document.getElementById(
+        "submitAuditionBtn"
     );
 
     if (submitButton && submitButton.disabled) {
@@ -87,8 +117,11 @@ auditionForm.addEventListener("submit", async function(event) {
         : "";
 
     if (submitButton) {
+
         submitButton.disabled = true;
+
         submitButton.innerHTML = "SUBMITTING...";
+
     }
 
 
@@ -108,7 +141,7 @@ auditionForm.addEventListener("submit", async function(event) {
 
 
         // ======================================
-        // SEND STARDUST NOTIFICATION
+        // SEND STARDUST NOTIFICATION EMAIL
         // ======================================
 
         let emailNotice = "";
@@ -124,6 +157,7 @@ auditionForm.addEventListener("submit", async function(event) {
                         }
                     }
                 );
+
 
             if (emailError || !data?.success) {
 
@@ -151,22 +185,32 @@ auditionForm.addEventListener("submit", async function(event) {
 
 
         // ======================================
-        // SHOW SUBMISSION CONFIRMATION
+        // DISPLAY SUBMISSION CONFIRMATION
         // ======================================
 
         confirmationSummary.textContent =
+
             "Thank you, " + application.creator_name +
+
             "! Your application for " + application.oc_name +
+
             " has been successfully received by STARDUST ENTERTAINMENT. " +
+
             "Our team will review your submission." +
+
             emailNotice;
 
 
-        // HIDE COMPLETED FORM
+        // ======================================
+        // HIDE COMPLETED AUDITION FORM
+        // ======================================
 
         auditionForm.hidden = true;
 
-        // SHOW CONFIRMATION PAGE
+
+        // ======================================
+        // SHOW CONFIRMATION SECTION
+        // ======================================
 
         auditionConfirmation.hidden = false;
 
@@ -182,7 +226,10 @@ auditionForm.addEventListener("submit", async function(event) {
         // SUBMISSION ERROR
         // ======================================
 
-        console.error("Supabase submission error:", error);
+        console.error(
+            "Supabase submission error:",
+            error
+        );
 
         alert(
             "Submission Error: " +
@@ -191,6 +238,7 @@ auditionForm.addEventListener("submit", async function(event) {
             (error.hint ? "\nHint: " + error.hint : "")
         );
 
+
     } finally {
 
         // ======================================
@@ -198,8 +246,11 @@ auditionForm.addEventListener("submit", async function(event) {
         // ======================================
 
         if (submitButton) {
+
             submitButton.disabled = false;
+
             submitButton.innerHTML = originalButtonText;
+
         }
 
     }
@@ -213,19 +264,31 @@ auditionForm.addEventListener("submit", async function(event) {
 
 submitAnotherBtn.addEventListener("click", function() {
 
-    // CLEAR ALL PREVIOUS ANSWERS
+
+    // ======================================
+    // CLEAR PREVIOUS APPLICATION ANSWERS
+    // ======================================
 
     auditionForm.reset();
 
-    // HIDE CONFIRMATION
+
+    // ======================================
+    // HIDE CONFIRMATION MESSAGE
+    // ======================================
 
     auditionConfirmation.hidden = true;
 
-    // SHOW A FRESH FORM
+
+    // ======================================
+    // DISPLAY NEW BLANK AUDITION FORM
+    // ======================================
 
     auditionForm.hidden = false;
 
-    // RETURN TO THE TOP OF THE FORM
+
+    // ======================================
+    // SCROLL TO NEW FORM
+    // ======================================
 
     auditionForm.scrollIntoView({
         behavior: "smooth",
