@@ -1,50 +1,76 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>STARDUST ENTERTAINMENT | Idol Audition</title>
 
-    <!-- Google Fonts -->
+    <!-- GOOGLE FONTS -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Inter+Tight:wght@400;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 
+    <!-- CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- HEADER -->
+    <!-- ======================================
+         HEADER
+    ====================================== -->
+
     <header class="header">
+
         <div class="header-inner">
 
             <a href="index.html" class="brand">
+
                 <span class="brand-symbol">✦</span>
-                <img src="https://i.pinimg.com/736x/7c/82/18/7c82185d10a38943fd1bcda7076dff78.jpg" alt="Stardust Entertainment logo">
+
+                <img
+                    src="https://i.pinimg.com/736x/7c/82/18/7c82185d10a38943fd1bcda7076dff78.jpg"
+                    alt="Stardust Entertainment logo">
+
                 <small>ENTERTAINMENT</small>
+
             </a>
 
+
             <nav class="navigation">
+
                 <a href="index.html">HOME</a>
                 <a href="news.html">NEWS</a>
                 <a href="artists.html">ARTISTS</a>
                 <a href="about.html">ABOUT</a>
                 <a href="contact.html">CONTACT</a>
+
             </nav>
+
 
             <a href="audition.html" class="header-link active">
                 AUDITION FORM ↗
             </a>
 
         </div>
+
     </header>
 
 
+    <!-- ======================================
+         MAIN
+    ====================================== -->
+
     <main>
 
-        <!-- AUDITION SECTION -->
         <section class="audition-section" id="audition">
 
             <div class="audition-container">
+
+
+                <!-- ======================================
+                     AUDITION HEADER
+                ====================================== -->
 
                 <div class="audition-header">
 
@@ -52,13 +78,16 @@
                         J-POP IDOL CHARACTER AUDITION · TOKYO 2026
                     </p>
 
-                    <h1 class="audition-heading">IDOL AUDITION</h1>
+                    <h1 class="audition-heading">
+                        IDOL AUDITION
+                    </h1>
 
                     <p class="audition-kana">
                         次世代アイドルオーディション応募
                     </p>
 
                     <p class="audition-intro">
+
                         Following the debut of our first idol,
                         <strong>RIYA (Riyana Nazukii)</strong>,
                         <strong>STARDUST ENTERTAINMENT</strong> is opening
@@ -66,6 +95,7 @@
                         We welcome creators to submit their original idol
                         characters and become part of our growing J-Pop
                         entertainment agency.
+
                     </p>
 
                     <p class="audition-meta">
@@ -75,10 +105,18 @@
                 </div>
 
 
-                <!-- AUDITION FORM -->
-                <form class="audition-form" id="auditionForm" novalidate>
+                <!-- ======================================
+                     AUDITION FORM
+                ====================================== -->
 
-                    <!-- CREATOR INFORMATION -->
+                <form
+                    class="audition-form"
+                    id="auditionForm"
+                    novalidate>
+
+
+                    <!-- CREATOR NAME -->
+
                     <div class="audition-field">
 
                         <label class="audition-field-label" for="creatorName">
@@ -95,24 +133,28 @@
 
                     </div>
 
-<!-- CREATOR EMAIL -->
-<div class="audition-field">
 
-    <label class="audition-field-label" for="creatorEmail">
-        CREATOR EMAIL *
-    </label>
+                    <!-- CREATOR EMAIL -->
 
-    <input
-        class="audition-input"
-        type="email"
-        id="creatorEmail"
-        name="creator-email"
-        placeholder="Enter your email address"
-        required>
+                    <div class="audition-field">
 
-</div>
+                        <label class="audition-field-label" for="creatorEmail">
+                            CREATOR EMAIL *
+                        </label>
 
-                    <!-- CHARACTER INFORMATION -->
+                        <input
+                            class="audition-input"
+                            type="email"
+                            id="creatorEmail"
+                            name="creator-email"
+                            placeholder="Enter your email address"
+                            required>
+
+                    </div>
+
+
+                    <!-- CHARACTER NAME -->
+
                     <div class="audition-field">
 
                         <label class="audition-field-label" for="ocName">
@@ -129,6 +171,8 @@
 
                     </div>
 
+
+                    <!-- CHARACTER AGE -->
 
                     <div class="audition-field">
 
@@ -156,6 +200,8 @@
                     </div>
 
 
+                    <!-- CHARACTER NATIONALITY -->
+
                     <div class="audition-field">
 
                         <label class="audition-field-label" for="nationality">
@@ -174,6 +220,7 @@
 
 
                     <!-- IDOL CATEGORY -->
+
                     <fieldset class="audition-field">
 
                         <legend class="audition-field-label">
@@ -183,22 +230,35 @@
                         <div class="audition-checkbox-grid">
 
                             <label class="audition-checkbox-card">
-                                <input type="radio" name="category" value="Vocalist" required>
+                                <input
+                                    type="radio"
+                                    name="category"
+                                    value="Vocalist"
+                                    required>
                                 <span>VOCALIST</span>
                             </label>
 
                             <label class="audition-checkbox-card">
-                                <input type="radio" name="category" value="Dancer">
+                                <input
+                                    type="radio"
+                                    name="category"
+                                    value="Dancer">
                                 <span>DANCER</span>
                             </label>
 
                             <label class="audition-checkbox-card">
-                                <input type="radio" name="category" value="Rapper">
+                                <input
+                                    type="radio"
+                                    name="category"
+                                    value="Rapper">
                                 <span>RAPPER</span>
                             </label>
 
                             <label class="audition-checkbox-card">
-                                <input type="radio" name="category" value="All-Rounder">
+                                <input
+                                    type="radio"
+                                    name="category"
+                                    value="All-Rounder">
                                 <span>ALL-ROUNDER</span>
                             </label>
 
@@ -208,6 +268,7 @@
 
 
                     <!-- CHARACTER SKILLS -->
+
                     <fieldset class="audition-field">
 
                         <legend class="audition-field-label">
@@ -217,31 +278,44 @@
                         <div class="audition-checkbox-grid">
 
                             <label class="audition-checkbox-card">
-                                <input type="checkbox" name="skills" value="Singing">
+                                <input
+                                    type="checkbox"
+                                    name="skills"
+                                    value="Singing">
                                 <span>SINGING</span>
                             </label>
 
                             <label class="audition-checkbox-card">
-                                <input type="checkbox" name="skills" value="Dancing">
+                                <input
+                                    type="checkbox"
+                                    name="skills"
+                                    value="Dancing">
                                 <span>DANCING</span>
                             </label>
 
                             <label class="audition-checkbox-card">
-                                <input type="checkbox" name="skills" value="Rapping">
+                                <input
+                                    type="checkbox"
+                                    name="skills"
+                                    value="Rapping">
                                 <span>RAPPING</span>
                             </label>
 
                             <label class="audition-checkbox-card">
-                                <input type="checkbox" name="skills" value="Songwriting">
+                                <input
+                                    type="checkbox"
+                                    name="skills"
+                                    value="Songwriting">
                                 <span>SONGWRITING</span>
                             </label>
-                            
+
                         </div>
 
                     </fieldset>
 
 
                     <!-- CHARACTER PROFILE -->
+
                     <div class="audition-field">
 
                         <label class="audition-field-label" for="characterLore">
@@ -259,6 +333,7 @@
 
 
                     <!-- CHARACTER REFERENCE -->
+
                     <div class="audition-field">
 
                         <label class="audition-field-label" for="referenceLink">
@@ -277,6 +352,7 @@
 
 
                     <!-- CREATOR MESSAGE -->
+
                     <div class="audition-field">
 
                         <label class="audition-field-label" for="creatorMessage">
@@ -292,17 +368,22 @@
                     </div>
 
 
+                    <!-- AUDITION NOTE -->
+
                     <p class="audition-note">
+
                         STARDUST ENTERTAINMENT welcomes original idol
                         characters (OCs) specializing in J-Pop music,
                         vocals, dance, and idol performances. Creators
                         may submit character references and profiles
                         for consideration. All submissions are subject
                         to review.
+
                     </p>
 
 
                     <!-- SUBMIT BUTTON -->
+
                     <button
                         type="submit"
                         class="audition-submit"
@@ -315,54 +396,89 @@
                 </form>
 
 
-                
-<!-- ======================================
-     SUBMISSION CONFIRMATION
-====================================== -->
+                <!-- ======================================
+                     SUBMISSION CONFIRMATION
+                ====================================== -->
 
-<section
-    class="audition-confirmation"
-    id="auditionConfirmation"
-    hidden
-    aria-live="polite"
-    role="status">
+                <section
+                    class="audition-confirmation"
+                    id="auditionConfirmation"
+                    hidden
+                    aria-live="polite">
 
-    <p class="audition-label">
-        APPLICATION LOGGED · STARDUST ENT.
-    </p>
 
-    <h2 class="audition-heading">
-        APPLICATION RECEIVED
-    </h2>
+                    <!-- SUCCESS MESSAGE -->
 
-    <p class="audition-kana">
-        オーディション応募受付完了
-    </p>
+                    <div class="confirmation-message">
 
-    <p
-        class="audition-intro"
-        id="confirmationSummary">
-        Thank you for your submission!
-    </p>
+                        <p class="audition-label">
+                            APPLICATION LOGGED · STARDUST ENT.
+                        </p>
 
-    <button
-        type="button"
-        class="audition-submit"
-        id="submitAnotherBtn">
+                        <h2 class="audition-heading">
+                            APPLICATION RECEIVED
+                        </h2>
 
-        SUBMIT ANOTHER ENTRY <span>→</span>
+                        <p class="audition-kana">
+                            オーディション応募受付完了
+                        </p>
 
-    </button>
+                        <p
+                            class="audition-intro"
+                            id="confirmationSummary">
 
-</section>
+                            Thank you for your submission!
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- SEPARATE NEW ENTRY SECTION -->
+
+                    <div class="confirmation-new-entry">
+
+                        <h3>
+                            WANT TO SUBMIT ANOTHER CHARACTER?
+                        </h3>
+
+                        <p>
+                            You can submit another original idol
+                            character using a new audition entry form.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="audition-submit"
+                            id="submitAnotherBtn">
+
+                            SUBMIT ANOTHER ENTRY <span>→</span>
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+            </div>
+
+        </section>
 
     </main>
 
 
-    <!-- SUPABASE LIBRARY -->
+    <!-- ======================================
+         SUPABASE LIBRARY
+    ====================================== -->
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    <!-- AUDITION JAVASCRIPT -->
+
+    <!-- ======================================
+         AUDITION JAVASCRIPT
+    ====================================== -->
+
     <script src="audition.js"></script>
 
 </body>
