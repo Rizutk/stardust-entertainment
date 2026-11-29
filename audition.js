@@ -3,9 +3,11 @@
 // SUPABASE CONNECTION
 // ======================================
 
-const SUPABASE_URL = "https://uisixbwpukpyyczwummd.supabase.co";
+const SUPABASE_URL =
+    "https://uisixbwpukpyyczwummd.supabase.co";
 
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_7GUhggQUBgBp1R_QgH3KTg_GMfPwWrT";
+const SUPABASE_PUBLISHABLE_KEY =
+    "sb_publishable_7GUhggQUBgBp1R_QgH3KTg_GMfPwWrT";
 
 const supabaseClient = supabase.createClient(
     SUPABASE_URL,
@@ -31,13 +33,11 @@ auditionForm.addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
-    // Check required fields
     if (!auditionForm.checkValidity()) {
         auditionForm.reportValidity();
         return;
     }
 
-    // Get selected category
     const selectedCategory = document.querySelector(
         'input[name="category"]:checked'
     );
@@ -47,54 +47,57 @@ auditionForm.addEventListener("submit", async function(event) {
         return;
     }
 
-    // Get selected skills
     const selectedSkills = Array.from(
         document.querySelectorAll('input[name="skills"]:checked')
     ).map(skill => skill.value);
 
-// Collect application information
-const application = {
-    creator_name: document.getElementById("creatorName").value.trim(),
-    creator_email: document.getElementById("creatorEmail").value.trim(),
-    oc_name: document.getElementById("ocName").value.trim(),
-    age_range: document.getElementById("ageRange").value,
-    nationality: document.getElementById("nationality").value.trim(),
-    category: selectedCategory.value,
-    skills: selectedSkills,
-    character_lore: document.getElementById("characterLore").value.trim(),
-    reference_link: document.getElementById("referenceLink").value.trim(),
-    creator_message: document.getElementById("creatorMessage").value.trim()
-};
 
-    // Get submit button
+    // ======================================
+    // COLLECT APPLICATION INFORMATION
+    // ======================================
+
+    const application = {
+        creator_name: document.getElementById("creatorName").value.trim(),
+        creator_email: document.getElementById("creatorEmail").value.trim(),
+        oc_name: document.getElementById("ocName").value.trim(),
+        age_range: document.getElementById("ageRange").value,
+        nationality: document.getElementById("nationality").value.trim(),
+        category: selectedCategory.value,
+        skills: selectedSkills,
+        character_lore: document.getElementById("characterLore").value.trim(),
+        reference_link: document.getElementById("referenceLink").value.trim(),
+        creator_message: document.getElementById("creatorMessage").value.trim()
+    };
+
+
+    // ======================================
+    // SUBMIT BUTTON
+    // ======================================
+
     const submitButton = auditionForm.querySelector(
-        'button[type="submit"], input[type="submit"]'
+        'button[type="submit"]'
     );
 
-    // Prevent duplicate submissions
     if (submitButton && submitButton.disabled) {
         return;
     }
 
     const originalButtonText = submitButton
-        ? (submitButton.tagName === "INPUT"
-            ? submitButton.value
-            : submitButton.textContent)
+        ? submitButton.innerHTML
         : "";
 
     if (submitButton) {
         submitButton.disabled = true;
-
-        if (submitButton.tagName === "INPUT") {
-            submitButton.value = "Submitting...";
-        } else {
-            submitButton.textContent = "Submitting...";
-        }
+        submitButton.innerHTML = "SUBMITTING...";
     }
+
 
     try {
 
-        // Save application to Supabase
+        // ======================================
+        // SAVE APPLICATION TO SUPABASE
+        // ======================================
+
         const { error } = await supabaseClient
             .from("audition_applications")
             .insert([application]);
@@ -103,14 +106,68 @@ const application = {
             throw error;
         }
 
-        // Show confirmation only after successful saving
+
+        // ======================================
+        // SEND STARDUST NOTIFICATION
+        // ======================================
+
+        let emailNotice = "";
+
+        try {
+
+            const { data, error: emailError } =
+                await supabaseClient.functions.invoke(
+                    "send-audition-email",
+                    {
+                        body: {
+                            application: application
+                        }
+                    }
+                );
+
+            if (emailError || !data?.success) {
+
+                console.error(
+                    "STARDUST notification error:",
+                    emailError || data
+                );
+
+                emailNotice =
+                    " Your application was saved successfully, but the email notification could not be sent.";
+
+            }
+
+        } catch (emailError) {
+
+            console.error(
+                "STARDUST notification error:",
+                emailError
+            );
+
+            emailNotice =
+                " Your application was saved successfully, but the email notification could not be sent.";
+
+        }
+
+
+        // ======================================
+        // SHOW SUBMISSION CONFIRMATION
+        // ======================================
+
         confirmationSummary.textContent =
             "Thank you, " + application.creator_name +
             "! Your application for " + application.oc_name +
             " has been successfully received by STARDUST ENTERTAINMENT. " +
-            "Our team will review your submission.";
+            "Our team will review your submission." +
+            emailNotice;
+
+
+        // HIDE COMPLETED FORM
 
         auditionForm.hidden = true;
+
+        // SHOW CONFIRMATION PAGE
+
         auditionConfirmation.hidden = false;
 
         auditionConfirmation.scrollIntoView({
@@ -118,7 +175,12 @@ const application = {
             block: "center"
         });
 
+
     } catch (error) {
+
+        // ======================================
+        // SUBMISSION ERROR
+        // ======================================
 
         console.error("Supabase submission error:", error);
 
@@ -131,15 +193,13 @@ const application = {
 
     } finally {
 
-        // Restore button
+        // ======================================
+        // RESTORE SUBMIT BUTTON
+        // ======================================
+
         if (submitButton) {
             submitButton.disabled = false;
-
-            if (submitButton.tagName === "INPUT") {
-                submitButton.value = originalButtonText;
-            } else {
-                submitButton.textContent = originalButtonText;
-            }
+            submitButton.innerHTML = originalButtonText;
         }
 
     }
@@ -148,21 +208,25 @@ const application = {
 
 
 // ======================================
-// SUBMIT ANOTHER AUDITION
+// SUBMIT ANOTHER ENTRY
 // ======================================
 
 submitAnotherBtn.addEventListener("click", function() {
 
-    // Reset all form fields
+    // CLEAR ALL PREVIOUS ANSWERS
+
     auditionForm.reset();
 
-    // Hide confirmation
+    // HIDE CONFIRMATION
+
     auditionConfirmation.hidden = true;
 
-    // Show audition form again
+    // SHOW A FRESH FORM
+
     auditionForm.hidden = false;
 
-    // Return to the form
+    // RETURN TO THE TOP OF THE FORM
+
     auditionForm.scrollIntoView({
         behavior: "smooth",
         block: "start"
