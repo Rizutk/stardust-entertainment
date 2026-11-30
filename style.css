@@ -10,7 +10,7 @@
 :root {
     --blue: #8499F2;
     --blue-dark: #536BB8;
-    --blue-pale: #F3F5FF;
+--blue-pale: #F3F5FF;
     --text: #455785;
     --white: #FFFFFF;
     --border: #E0E6F8;
@@ -2741,151 +2741,6 @@ fieldset.audition-field {
     }
 }
 
-
-
-/* ======================================
-   AUDITION FORM - FINAL FIELDSET FIX
-   Clean spacing and consistent layout
-====================================== */
-
-.audition-form fieldset.audition-field {
-    display: block;
-    width: 100%;
-    min-width: 0;
-    min-inline-size: 0;
-
-    margin: 0;
-    padding: 25px 28px 28px;
-
-    border: 1px solid #DCE5FF;
-    border-radius: 16px;
-    background: #FFFFFF;
-
-    overflow: visible;
-}
-
-/* QUESTION TITLE */
-
-.audition-form fieldset.audition-field legend {
-    display: block;
-    float: none;
-    width: auto;
-    max-width: 100%;
-
-    margin: 0 0 10px;
-    padding: 0 12px;
-
-    color: #536BB8;
-    font-family: 'Inter Tight', sans-serif;
-    font-size: 17px;
-    font-weight: 800;
-    letter-spacing: 0.5px;
-    line-height: 1.4;
-}
-
-/* QUESTION DESCRIPTION */
-
-.audition-form fieldset.audition-field
-.audition-question-description {
-    margin: 0 0 20px;
-
-    color: #8494BB;
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-/* OPTION GRID */
-
-.audition-form .audition-checkbox-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-    width: 100%;
-}
-
-/* OPTION CARDS */
-
-.audition-form .audition-checkbox-card {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-
-    width: 100%;
-    min-width: 0;
-    min-height: 65px;
-
-    padding: 16px 19px;
-
-    border: 1px solid #DCE5FF;
-    border-radius: 12px;
-
-    background: #FAFBFF;
-    color: #536BB8;
-
-    font-size: 13px;
-    font-weight: 800;
-
-    cursor: pointer;
-    transition: 0.2s ease;
-}
-
-.audition-form .audition-checkbox-card:hover {
-    background: #F0F3FF;
-    border-color: #8499F2;
-}
-
-.audition-form .audition-checkbox-card:has(input:checked) {
-    background: #E8EDFF;
-    border-color: #8499F2;
-}
-
-/* RADIO AND CHECKBOX INPUTS */
-
-.audition-form .audition-checkbox-card input {
-    flex: 0 0 20px;
-    width: 20px;
-    height: 20px;
-    margin: 0;
-    accent-color: #8499F2;
-    cursor: pointer;
-}
-
-/* MOBILE LAYOUT */
-
-@media (max-width: 650px) {
-
-    .audition-form fieldset.audition-field {
-        padding: 21px 17px;
-    }
-
-    .audition-form fieldset.audition-field legend {
-        font-size: 14px;
-        margin-bottom: 10px;
-    }
-
-    .audition-form fieldset.audition-field
-    .audition-question-description {
-        font-size: 12px;
-        margin-bottom: 17px;
-    }
-
-    .audition-form .audition-checkbox-grid {
-        grid-template-columns: 1fr;
-        gap: 11px;
-    }
-
-    .audition-form .audition-checkbox-card {
-        min-height: 55px;
-        padding: 14px 16px;
-        font-size: 12px;
-    }
-
-}
-
-/* ======================================
-   FIX FIELDSET LEGEND TITLE ALIGNMENT
-====================================== */
-
 .audition-form fieldset.audition-field {
     position: relative;
     padding: 32px 20px 20px;
@@ -2900,4 +2755,158 @@ fieldset.audition-field {
     background: #F1F3FC;
     line-height: 1.5;
     position: relative;
+}
+
+
+/* ======================================
+   AUDITION FORM - FINAL WHITE CARD FIX
+====================================== */
+
+/* QUESTION FIELDSET */
+.audition-form fieldset.audition-field {
+    display: block;
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    min-inline-size: 0;
+
+    margin: 0;
+    padding: 30px 28px;
+
+    background-color: #FFFFFF !important;
+    border: 1px solid #DCE5FF;
+    border-radius: 16px;
+
+    overflow: visible;
+}
+
+/* QUESTION TITLE */
+.audition-form fieldset.audition-field legend {
+    display: table;
+    float: none;
+    width: auto;
+    max-width: 100%;
+
+    margin: 0 0 12px;
+    padding: 0 12px;
+
+    background-color: #FFFFFF !important;
+    color: #536BB8;
+
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+/* QUESTION DESCRIPTION */
+.audition-form fieldset.audition-field
+.audition-question-description {
+    display: block;
+    margin: 0 0 22px;
+
+    color: #8494BB;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* TALENT OPTION GRID */
+.audition-form .audition-checkbox-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+
+    width: 100%;
+}
+
+/* INDIVIDUAL OPTION CARDS */
+.audition-form .audition-checkbox-card {
+    display: flex !important;
+    align-items: center;
+    gap: 13px;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 62px;
+
+    padding: 15px 18px;
+
+    background-color: #FAFBFF !important;
+    border: 1px solid #DCE5FF;
+    border-radius: 12px;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* OPTION TEXT */
+.audition-form .audition-checkbox-card span {
+    display: inline-block;
+    color: #536BB8;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* CHECKBOX INPUT */
+.audition-form .audition-checkbox-card input {
+    display: inline-block;
+    flex: 0 0 20px;
+
+    width: 20px;
+    height: 20px;
+    margin: 0;
+
+    accent-color: #8499F2;
+    cursor: pointer;
+}
+
+/* HOVER */
+.audition-form .audition-checkbox-card:hover {
+    background-color: #F0F3FF !important;
+    border-color: #8499F2;
+}
+
+/* SELECTED OPTION */
+.audition-form .audition-checkbox-card:has(input:checked) {
+    background-color: #E8EDFF !important;
+    border-color: #8499F2;
+}
+
+/* TABLET */
+@media (max-width: 768px) {
+    .audition-form fieldset.audition-field {
+        padding: 25px 22px;
+    }
+
+    .audition-form .audition-checkbox-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+@media (max-width: 650px) {
+    .audition-form fieldset.audition-field {
+        padding: 22px 17px;
+    }
+
+    .audition-form fieldset.audition-field legend {
+        font-size: 14px;
+    }
+
+    .audition-form .audition-checkbox-grid {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .audition-form .audition-checkbox-card {
+        min-height: 55px;
+        padding: 14px 16px;
+    }
+
+    .audition-form .audition-checkbox-card span {
+        font-size: 12px;
+    }
 }
