@@ -1,4 +1,3 @@
-
 // ======================================
 // STARDUST ENTERTAINMENT
 // AUDITION APPLICATION SYSTEM
