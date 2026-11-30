@@ -504,15 +504,19 @@ function displayApplications() {
     const filteredApplications =
         applications.filter(app => {
 
-            const creator =
-                String(app.creator_name || "").toLowerCase();
+const creator =
+    String(app.creator_name || "").toLowerCase();
 
-            const character =
-                String(app.oc_name || "").toLowerCase();
+const email =
+    String(app.creator_email || "").toLowerCase();
 
-            const matchesSearch =
-                creator.includes(search) ||
-                character.includes(search);
+const character =
+    String(app.oc_name || "").toLowerCase();
+
+const matchesSearch =
+    creator.includes(search) ||
+    email.includes(search) ||
+    character.includes(search);
 
             const matchesStatus =
                 statusFilter === "All" ||
@@ -732,6 +736,11 @@ function displayApplicationDetails(app) {
         app.creator_name
     );
 
+createReviewField(
+    creatorSection,
+    "EMAIL ADDRESS",
+    app.creator_email
+);
 
     // CHARACTER INFORMATION
 
@@ -894,43 +903,60 @@ function displayApplicationDetails(app) {
     });
 
 
-    // UPDATE STATUS BUTTON
 
-    const updateButton = document.createElement("button");
+// ======================================
+// UPDATE STATUS + SEND DECISION EMAIL
+// ======================================
 
-    updateButton.type = "button";
+const updateButton = document.createElement("button");
 
-    updateButton.className = "admin-button";
+updateButton.type = "button";
+updateButton.className = "admin-button";
+updateButton.textContent = "SAVE STATUS & SEND EMAIL";
 
-    updateButton.textContent = "UPDATE STATUS";
+updateButton.addEventListener("click", async function() {
 
-    updateButton.addEventListener("click", async function() {
+    const newStatus = statusSelect.value;
+    const previousStatus = app.status || "Pending";
+
+    if (!["Pending", "Accepted", "Rejected"].includes(newStatus)) {
+        alert("Invalid submission status.");
+        return;
+    }
+
+    if (newStatus === previousStatus) {
+        alert("This submission already has this status.");
+        return;
+    }
+
+    if (newStatus === "Pending") {
+
+        const confirmed = confirm(
+            "Move this submission back to Pending? No email will be sent."
+        );
+
+        if (!confirmed) return;
 
         updateButton.disabled = true;
-
         updateButton.textContent = "UPDATING...";
 
         const { error } = await supabaseClient
             .from("audition_applications")
             .update({
-                status: statusSelect.value
+                status: "Pending"
             })
             .eq("id", app.id);
 
         updateButton.disabled = false;
-
-        updateButton.textContent = "UPDATE STATUS";
+        updateButton.textContent = "SAVE STATUS & SEND EMAIL";
 
         if (error) {
-
-            console.error("Status update error:", error);
-
+            console.error(error);
             alert("Unable to update status: " + error.message);
-
             return;
         }
 
-        alert("Application status updated successfully!");
+        alert("Submission status changed to Pending.");
 
         await loadApplications();
 
@@ -939,13 +965,119 @@ function displayApplicationDetails(app) {
         );
 
         if (updatedApp) {
-
             displayApplicationDetails(updatedApp);
-
         }
 
-    });
+        return;
+    }
 
+    if (!app.creator_email) {
+        alert("No email address is available for this submission.");
+        return;
+    }
+
+    const confirmed = confirm(
+        newStatus === "Accepted"
+            ? "Send an acceptance email to " +
+              app.creator_email + "?"
+            : "Send a rejection email to " +
+              app.creator_email + "?"
+    );
+
+    if (!confirmed) return;
+
+    updateButton.disabled = true;
+    statusSelect.disabled = true;
+    updateButton.textContent = "SENDING EMAIL...";
+
+    try {
+
+        // SEND DECISION EMAIL THROUGH RESEND EDGE FUNCTION
+
+        const { data, error } = await supabaseClient.functions.invoke(
+            "send-audition-email",
+            {
+                body: {
+                    action: "decision",
+                    status: newStatus,
+
+                    application: {
+                        creator_name: app.creator_name,
+                        creator_email: app.creator_email,
+                        oc_name: app.oc_name
+                    }
+                }
+            }
+        );
+
+        if (error) {
+            throw new Error(error.message);
+        }
+
+        if (!data || !data.success) {
+            throw new Error(
+                data?.error || "Email sending failed."
+            );
+        }
+
+        updateButton.textContent = "UPDATING STATUS...";
+
+        // UPDATE SUPABASE AFTER EMAIL SUCCESS
+
+        const { error: updateError } = await supabaseClient
+            .from("audition_applications")
+            .update({
+                status: newStatus
+            })
+            .eq("id", app.id);
+
+        if (updateError) {
+
+            console.error("Database update error:", updateError);
+
+            alert(
+                "The decision email was sent successfully, but " +
+                "the database status could not be updated. " +
+                "Please refresh and check the record before sending another email."
+            );
+
+            return;
+        }
+
+        alert(
+            newStatus === "Accepted"
+                ? "Acceptance email sent successfully!"
+                : "Rejection email sent successfully!"
+        );
+
+        await loadApplications();
+
+        const updatedApp = applications.find(item =>
+            String(item.id) === String(currentApplicationId)
+        );
+
+        if (updatedApp) {
+            displayApplicationDetails(updatedApp);
+        }
+
+    } catch (error) {
+
+        console.error("Decision email error:", error);
+
+        alert(
+            "Unable to send the decision email: " +
+            error.message
+        );
+
+    } finally {
+
+        updateButton.disabled = false;
+        statusSelect.disabled = false;
+        updateButton.textContent = "SAVE STATUS & SEND EMAIL";
+
+    }
+
+});
 
     // DELETE APPLICATION BUTTON
 
