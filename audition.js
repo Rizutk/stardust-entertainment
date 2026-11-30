@@ -525,4 +525,3 @@ submitAnotherBtn.addEventListener(
 console.log(
     "STARDUST ENTERTAINMENT audition system initialized."
 );
-
