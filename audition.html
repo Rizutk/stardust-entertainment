@@ -16,16 +16,11 @@
 
 <body>
 
-    <!-- ======================================
-         HEADER
-    ====================================== -->
-
+    <!-- HEADER -->
     <header class="header">
-
         <div class="header-inner">
 
             <a href="index.html" class="brand">
-
                 <span class="brand-symbol">✦</span>
 
                 <img
@@ -33,49 +28,34 @@
                     alt="Stardust Entertainment logo">
 
                 <small>ENTERTAINMENT</small>
-
             </a>
 
-
             <nav class="navigation">
-
                 <a href="index.html">HOME</a>
                 <a href="news.html">NEWS</a>
                 <a href="artists.html">ARTISTS</a>
                 <a href="about.html">ABOUT</a>
                 <a href="contact.html">CONTACT</a>
-
             </nav>
-
 
             <a href="audition.html" class="header-link active">
                 AUDITION FORM ↗
             </a>
 
         </div>
-
     </header>
 
-
-    <!-- ======================================
-         MAIN
-    ====================================== -->
-
+    <!-- MAIN -->
     <main>
-
         <section class="audition-section" id="audition">
 
             <div class="audition-container">
 
-
-                <!-- ======================================
-                     AUDITION HEADER
-                ====================================== -->
-
+                <!-- AUDITION HEADER -->
                 <div class="audition-header">
 
                     <p class="audition-label">
-                        J-POP IDOL CHARACTER AUDITION · TOKYO 2026
+                        ✦ STARDUST ENTERTAINMENT PRESENTS ✦
                     </p>
 
                     <h1 class="audition-heading">
@@ -87,7 +67,6 @@
                     </p>
 
                     <p class="audition-intro">
-
                         Following the debut of our first idol,
                         <strong>RIYA (Riyana Nazukii)</strong>,
                         <strong>STARDUST ENTERTAINMENT</strong> is opening
@@ -95,33 +74,64 @@
                         We welcome creators to submit their original idol
                         characters and become part of our growing J-Pop
                         entertainment agency.
-
                     </p>
 
                     <p class="audition-meta">
                         FOCUS: VOCALISTS · DANCERS · IDOL TRAINEES · ALL-ROUNDERS
                     </p>
 
+                    <div class="audition-header-details">
+                        <span>✧ TOKYO, JAPAN</span>
+                        <span>✧ 2026 AUDITION</span>
+                        <span>✧ ORIGINAL CHARACTERS</span>
+                    </div>
+
                 </div>
 
+                <!-- FORM INTRODUCTION -->
+                <div class="audition-form-intro">
 
-                <!-- ======================================
-                     AUDITION FORM
-                ====================================== -->
+                    <h2>
+                        APPLICATION FORM
+                    </h2>
 
+                    <p>
+                        Please complete the following questions to introduce
+                        your original idol character to STARDUST ENTERTAINMENT.
+                        Make sure your information and reference links are correct
+                        before submitting your application.
+                    </p>
+
+                    <p class="audition-required-note">
+                        <span>*</span> Indicates a required question
+                    </p>
+
+                </div>
+
+                <!-- AUDITION FORM -->
                 <form
                     class="audition-form"
                     id="auditionForm"
                     novalidate>
 
+                    <!-- CREATOR INFORMATION -->
+                    <div class="audition-section-heading">
+                        <span>01</span>
+                        <div>
+                            <h2>CREATOR INFORMATION</h2>
+                            <p>Tell us a little about yourself.</p>
+                        </div>
+                    </div>
 
                     <!-- CREATOR NAME -->
-
                     <div class="audition-field">
-
                         <label class="audition-field-label" for="creatorName">
                             CREATOR NAME *
                         </label>
+
+                        <p class="audition-question-description">
+                            What name or username should we use to identify you?
+                        </p>
 
                         <input
                             class="audition-input"
@@ -129,18 +139,19 @@
                             id="creatorName"
                             name="creator-name"
                             placeholder="Enter your name or username"
+                            autocomplete="name"
                             required>
-
                     </div>
 
-
                     <!-- CREATOR EMAIL -->
-
                     <div class="audition-field">
-
                         <label class="audition-field-label" for="creatorEmail">
                             CREATOR EMAIL *
                         </label>
+
+                        <p class="audition-question-description">
+                            Provide a valid email address for application correspondence.
+                        </p>
 
                         <input
                             class="audition-input"
@@ -148,18 +159,28 @@
                             id="creatorEmail"
                             name="creator-email"
                             placeholder="Enter your email address"
+                            autocomplete="email"
                             required>
-
                     </div>
 
+                    <!-- CHARACTER INFORMATION -->
+                    <div class="audition-section-heading">
+                        <span>02</span>
+                        <div>
+                            <h2>CHARACTER INFORMATION</h2>
+                            <p>Introduce the original idol you are submitting.</p>
+                        </div>
+                    </div>
 
                     <!-- CHARACTER NAME -->
-
                     <div class="audition-field">
-
                         <label class="audition-field-label" for="ocName">
                             IDOL CHARACTER NAME *
                         </label>
+
+                        <p class="audition-question-description">
+                            Enter your character's full name.
+                        </p>
 
                         <input
                             class="audition-input"
@@ -168,17 +189,17 @@
                             name="oc-name"
                             placeholder="Enter your character's full name"
                             required>
-
                     </div>
 
-
                     <!-- CHARACTER AGE -->
-
                     <div class="audition-field">
-
                         <label class="audition-field-label" for="ageRange">
                             CHARACTER AGE *
                         </label>
+
+                        <p class="audition-question-description">
+                            Select the age range that matches your character.
+                        </p>
 
                         <select
                             class="audition-select"
@@ -194,19 +215,18 @@
                             <option value="18–20">18–20</option>
                             <option value="21–24">21–24</option>
                             <option value="25+">25+</option>
-
                         </select>
-
                     </div>
 
-
                     <!-- CHARACTER NATIONALITY -->
-
                     <div class="audition-field">
-
                         <label class="audition-field-label" for="nationality">
                             CHARACTER NATIONALITY *
                         </label>
+
+                        <p class="audition-question-description">
+                            What is your character's nationality?
+                        </p>
 
                         <input
                             class="audition-input"
@@ -215,17 +235,17 @@
                             name="nationality"
                             placeholder="Enter character nationality"
                             required>
-
                     </div>
 
-
                     <!-- IDOL CATEGORY -->
-
                     <fieldset class="audition-field">
-
                         <legend class="audition-field-label">
                             IDOL POSITION / CATEGORY *
                         </legend>
+
+                        <p class="audition-question-description">
+                            Choose the primary performance category for your idol.
+                        </p>
 
                         <div class="audition-checkbox-grid">
 
@@ -263,17 +283,18 @@
                             </label>
 
                         </div>
-
                     </fieldset>
 
-
                     <!-- CHARACTER SKILLS -->
-
                     <fieldset class="audition-field">
-
                         <legend class="audition-field-label">
                             CHARACTER TALENTS &amp; SPECIALTIES
                         </legend>
+
+                        <p class="audition-question-description">
+                            Select all talents and specialties that apply.
+                            You may choose more than one.
+                        </p>
 
                         <div class="audition-checkbox-grid">
 
@@ -310,17 +331,18 @@
                             </label>
 
                         </div>
-
                     </fieldset>
 
-
                     <!-- CHARACTER PROFILE -->
-
                     <div class="audition-field">
-
                         <label class="audition-field-label" for="characterLore">
                             CHARACTER PROFILE &amp; BACKGROUND *
                         </label>
+
+                        <p class="audition-question-description">
+                            Tell us about your idol's personality, background,
+                            musical identity, and personal story.
+                        </p>
 
                         <textarea
                             class="audition-textarea"
@@ -328,17 +350,18 @@
                             name="character-lore"
                             placeholder="Introduce your idol character. Include their personality, background, musical identity, and story..."
                             required></textarea>
-
                     </div>
 
-
                     <!-- CHARACTER REFERENCE -->
-
                     <div class="audition-field">
-
                         <label class="audition-field-label" for="referenceLink">
                             CHARACTER DESIGN / REFERENCE LINK *
                         </label>
+
+                        <p class="audition-question-description">
+                            Share a link to your character design, reference sheet,
+                            or other visual reference.
+                        </p>
 
                         <input
                             class="audition-input"
@@ -347,69 +370,81 @@
                             name="reference-link"
                             placeholder="https://..."
                             required>
-
                     </div>
 
-
                     <!-- CREATOR MESSAGE -->
+                    <div class="audition-section-heading">
+                        <span>03</span>
+                        <div>
+                            <h2>FINAL MESSAGE</h2>
+                            <p>Share anything else you would like us to know.</p>
+                        </div>
+                    </div>
 
                     <div class="audition-field">
-
                         <label class="audition-field-label" for="creatorMessage">
                             WHY SHOULD YOUR CHARACTER JOIN STARDUST?
                         </label>
+
+                        <p class="audition-question-description">
+                            Tell us what makes your idol character unique and
+                            why you would like them to join our agency.
+                        </p>
 
                         <textarea
                             class="audition-textarea"
                             id="creatorMessage"
                             name="creator-message"
-                            placeholder="Tell us what makes your idol character unique and why you would like them to join our agency..."></textarea>
-
+                            placeholder="Write your message here..."></textarea>
                     </div>
 
-
                     <!-- AUDITION NOTE -->
+                    <div class="audition-note">
+                        <strong>BEFORE YOU SUBMIT ✦</strong>
 
-                    <p class="audition-note">
+                        <p>
+                            STARDUST ENTERTAINMENT welcomes original idol
+                            characters (OCs) specializing in J-Pop music,
+                            vocals, dance, and idol performances. Creators
+                            may submit character references and profiles
+                            for consideration. All submissions are subject
+                            to review.
+                        </p>
 
-                        STARDUST ENTERTAINMENT welcomes original idol
-                        characters (OCs) specializing in J-Pop music,
-                        vocals, dance, and idol performances. Creators
-                        may submit character references and profiles
-                        for consideration. All submissions are subject
-                        to review.
-
-                    </p>
-
+                        <p>
+                            Please check your answers and make sure your
+                            character reference link is accessible before
+                            submitting.
+                        </p>
+                    </div>
 
                     <!-- SUBMIT BUTTON -->
-
                     <button
                         type="submit"
                         class="audition-submit"
                         id="submitAuditionBtn">
 
                         SUBMIT AUDITION <span>→</span>
-
                     </button>
+
+                    <p class="audition-form-footer">
+                        STARDUST ENTERTAINMENT · OFFICIAL AUDITION APPLICATION
+                    </p>
 
                 </form>
 
-
-                <!-- ======================================
-                     SUBMISSION CONFIRMATION
-                ====================================== -->
-
+                <!-- SUBMISSION CONFIRMATION -->
                 <section
                     class="audition-confirmation"
                     id="auditionConfirmation"
                     hidden
                     aria-live="polite">
 
-
-                    <!-- SUCCESS MESSAGE -->
-
                     <div class="confirmation-message">
+
+                        <div class="confirmation-icon">
+                            ✦
+                        </div>
 
                         <p class="audition-label">
                             APPLICATION LOGGED · STARDUST ENT.
@@ -423,18 +458,20 @@
                             オーディション応募受付完了
                         </p>
 
+                        <div class="confirmation-divider"></div>
+
                         <p
                             class="audition-intro"
                             id="confirmationSummary">
-
                             Thank you for your submission!
+                        </p>
 
+                        <p class="confirmation-footer">
+                            Your application has been recorded.
+                            Thank you for considering STARDUST ENTERTAINMENT.
                         </p>
 
                     </div>
-
-
-                    <!-- SEPARATE NEW ENTRY SECTION -->
 
                     <div class="confirmation-new-entry">
 
@@ -453,32 +490,20 @@
                             id="submitAnotherBtn">
 
                             SUBMIT ANOTHER ENTRY <span>→</span>
-
                         </button>
 
                     </div>
 
                 </section>
 
-
             </div>
-
         </section>
-
     </main>
 
-
-    <!-- ======================================
-         SUPABASE LIBRARY
-    ====================================== -->
-
+    <!-- SUPABASE LIBRARY -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-
-    <!-- ======================================
-         AUDITION JAVASCRIPT
-    ====================================== -->
-
+    <!-- AUDITION JAVASCRIPT -->
     <script src="audition.js"></script>
 
 </body>
