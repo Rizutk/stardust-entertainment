@@ -1,8 +1,13 @@
-// ======================================
-// STARDUST ENTERTAINMENT
-// AUDITION APPLICATION SYSTEM
-// SUPABASE CONNECTION
-// ======================================
+
+/* ==========================================
+   STARDUST ENTERTAINMENT
+   AUDITION APPLICATION SYSTEM
+========================================== */
+
+
+/* ==========================================
+   01. SUPABASE CONNECTION
+========================================== */
 
 const SUPABASE_URL =
     "https://uisixbwpukpyyczwummd.supabase.co";
@@ -10,17 +15,25 @@ const SUPABASE_URL =
 const SUPABASE_PUBLISHABLE_KEY =
     "sb_publishable_7GUhggQUBgBp1R_QgH3KTg_GMfPwWrT";
 
-const supabaseClient = supabase.createClient(
+
+if (!window.supabase) {
+    console.error("Supabase library could not be loaded.");
+    throw new Error("Supabase library is unavailable.");
+}
+
+const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_PUBLISHABLE_KEY
 );
 
 
-// ======================================
-// GET HTML ELEMENTS
-// ======================================
+/* ==========================================
+   02. GET HTML ELEMENTS
+========================================== */
 
-const auditionForm = document.getElementById("auditionForm");
+const auditionForm = document.getElementById(
+    "auditionForm"
+);
 
 const auditionConfirmation = document.getElementById(
     "auditionConfirmation"
@@ -28,6 +41,10 @@ const auditionConfirmation = document.getElementById(
 
 const confirmationSummary = document.getElementById(
     "confirmationSummary"
+);
+
+const confirmationEmailStatus = document.getElementById(
+    "confirmationEmailStatus"
 );
 
 const submitAnotherBtn = document.getElementById(
@@ -38,226 +55,373 @@ const submitButton = document.getElementById(
     "submitAuditionBtn"
 );
 
+const auditionError = document.getElementById(
+    "auditionError"
+);
 
-// ======================================
-// CHECK REQUIRED HTML ELEMENTS
-// ======================================
+
+/* ==========================================
+   03. CHECK REQUIRED ELEMENTS
+========================================== */
 
 if (
-    auditionForm &&
-    auditionConfirmation &&
-    confirmationSummary &&
-    submitAnotherBtn &&
-    submitButton
+    !auditionForm ||
+    !auditionConfirmation ||
+    !confirmationSummary ||
+    !confirmationEmailStatus ||
+    !submitAnotherBtn ||
+    !submitButton ||
+    !auditionError
 ) {
+    console.error(
+        "STARDUST: Required audition HTML elements are missing."
+    );
 
-    // ======================================
-    // SUBMIT AUDITION APPLICATION
-    // ======================================
+    throw new Error(
+        "Audition page elements could not be initialized."
+    );
+}
 
-    auditionForm.addEventListener("submit", async function(event) {
+
+/* ==========================================
+   04. FORM UTILITIES
+========================================== */
+
+let isSubmitting = false;
+
+
+function showAuditionError(message) {
+
+    auditionError.textContent = message;
+
+    auditionError.hidden = false;
+
+    auditionError.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+
+function clearAuditionError() {
+
+    auditionError.textContent = "";
+
+    auditionError.hidden = true;
+
+}
+
+
+function setSubmitButtonLoading(loading) {
+
+    submitButton.disabled = loading;
+
+    if (loading) {
+
+        submitButton.innerHTML =
+            "<span>SUBMITTING APPLICATION...</span>";
+
+    } else {
+
+        submitButton.innerHTML =
+            '<span>SUBMIT AUDITION</span>' +
+            '<span class="submit-arrow">→</span>';
+
+    }
+
+}
+
+
+/* ==========================================
+   05. COLLECT APPLICATION INFORMATION
+========================================== */
+
+function collectApplication() {
+
+    const selectedCategory = auditionForm.querySelector(
+        'input[name="idol-position"]:checked'
+    );
+
+    const selectedSkills = Array.from(
+        auditionForm.querySelectorAll(
+            'input[name="skills"]:checked'
+        )
+    ).map(function(skill) {
+        return skill.value;
+    });
+
+
+    const application = {
+
+        creator_name: document.getElementById(
+            "creatorName"
+        ).value.trim(),
+
+        creator_email: document.getElementById(
+            "creatorEmail"
+        ).value.trim(),
+
+        oc_name: document.getElementById(
+            "ocName"
+        ).value.trim(),
+
+        age_range: document.getElementById(
+            "ageRange"
+        ).value,
+
+        nationality: document.getElementById(
+            "nationality"
+        ).value.trim(),
+
+        category: selectedCategory.value,
+
+        skills: selectedSkills,
+
+        character_lore: document.getElementById(
+            "characterLore"
+        ).value.trim(),
+
+        reference_link: document.getElementById(
+            "referenceLink"
+        ).value.trim(),
+
+        creator_message: document.getElementById(
+            "creatorMessage"
+        ).value.trim()
+
+    };
+
+    return application;
+
+}
+
+
+/* ==========================================
+   06. SEND EMAIL NOTIFICATIONS
+========================================== */
+
+async function sendAuditionEmails(application) {
+
+    const { data, error } =
+        await supabaseClient.functions.invoke(
+            "send-audition-email",
+            {
+                body: {
+                    application: application
+                }
+            }
+        );
+
+
+    if (error) {
+
+        console.error(
+            "STARDUST email notification error:",
+            error
+        );
+
+        return {
+            success: false,
+            message: "Email notification could not be completed."
+        };
+
+    }
+
+
+    if (!data || data.success !== true) {
+
+        console.error(
+            "STARDUST email function response:",
+            data
+        );
+
+        return {
+            success: false,
+            message: "Email notification could not be completed."
+        };
+
+    }
+
+
+    return {
+        success: true,
+        message: "Email notifications processed successfully."
+    };
+
+}
+
+
+/* ==========================================
+   07. SUBMIT AUDITION APPLICATION
+========================================== */
+
+auditionForm.addEventListener(
+    "submit",
+    async function(event) {
 
         event.preventDefault();
 
-        // ======================================
-        // PREVENT DUPLICATE SUBMISSIONS
-        // ======================================
 
-        if (submitButton.disabled) {
+        /* PREVENT DUPLICATE SUBMISSIONS */
+
+        if (isSubmitting) {
             return;
         }
 
-        // ======================================
-        // VALIDATE FORM
-        // ======================================
+
+        clearAuditionError();
+
+
+        /* VALIDATE REQUIRED FIELDS */
 
         if (!auditionForm.checkValidity()) {
 
             auditionForm.reportValidity();
 
             return;
+
         }
 
-        // ======================================
-        // VALIDATE IDOL CATEGORY
-        // ======================================
 
-        const selectedCategory = document.querySelector(
-            'input[name="category"]:checked'
+        /* CHECK CATEGORY */
+
+        const selectedCategory = auditionForm.querySelector(
+            'input[name="idol-position"]:checked'
         );
 
         if (!selectedCategory) {
 
-            alert("Please select an idol category.");
+            showAuditionError(
+                "Please select an idol position or category."
+            );
 
             return;
+
         }
 
-        // ======================================
-        // COLLECT CHARACTER SKILLS
-        // ======================================
 
-        const selectedSkills = Array.from(
-            auditionForm.querySelectorAll(
-                'input[name="skills"]:checked'
-            )
-        ).map(skill => skill.value);
+        /* COLLECT APPLICATION */
+
+        const application = collectApplication();
 
 
-        // ======================================
-        // COLLECT APPLICATION INFORMATION
-        // KEEP DATABASE FIELD NAMES
-        // ======================================
+        /* CHECK EMAIL */
 
-        const application = {
+        if (!application.creator_email) {
 
-            creator_name: document.getElementById(
-                "creatorName"
-            ).value.trim(),
+            showAuditionError(
+                "Please provide a valid email address."
+            );
 
-            creator_email: document.getElementById(
-                "creatorEmail"
-            ).value.trim(),
+            return;
 
-            oc_name: document.getElementById(
-                "ocName"
-            ).value.trim(),
-
-            age_range: document.getElementById(
-                "ageRange"
-            ).value,
-
-            nationality: document.getElementById(
-                "nationality"
-            ).value.trim(),
-
-            category: selectedCategory.value,
-
-            skills: selectedSkills,
-
-            character_lore: document.getElementById(
-                "characterLore"
-            ).value.trim(),
-
-            reference_link: document.getElementById(
-                "referenceLink"
-            ).value.trim(),
-
-            creator_message: document.getElementById(
-                "creatorMessage"
-            ).value.trim()
-
-        };
+        }
 
 
-        // ======================================
-        // DISABLE SUBMIT BUTTON
-        // ======================================
+        /* START SUBMISSION */
 
-        const originalButtonText = submitButton.innerHTML;
+        isSubmitting = true;
 
-        submitButton.disabled = true;
-
-        submitButton.innerHTML =
-            '<span>SUBMITTING APPLICATION...</span>';
+        setSubmitButtonLoading(true);
 
 
         try {
 
-            // ======================================
-            // SAVE APPLICATION TO SUPABASE
-            // ======================================
+            /* ======================================
+               STEP 1: SAVE APPLICATION TO SUPABASE
+            ====================================== */
 
-            const { error } = await supabaseClient
-                .from("audition_applications")
-                .insert([application]);
+            const { error: databaseError } =
+                await supabaseClient
+                    .from("audition_applications")
+                    .insert([application]);
 
-            if (error) {
-                throw error;
+
+            if (databaseError) {
+
+                throw databaseError;
+
             }
 
 
-            // ======================================
-            // SEND STARDUST NOTIFICATION EMAIL
-            // ======================================
+            /* ======================================
+               STEP 2: SEND EMAIL NOTIFICATIONS
+            ====================================== */
 
-            let emailNotice = "";
+            let emailResult = {
+                success: false
+            };
+
 
             try {
 
-                const { data, error: emailError } =
-                    await supabaseClient.functions.invoke(
-                        "send-audition-email",
-                        {
-                            body: {
-                                application: application
-                            }
-                        }
-                    );
-
-                if (emailError || !data?.success) {
-
-                    console.error(
-                        "STARDUST notification error:",
-                        emailError || data
-                    );
-
-                    emailNotice =
-                        " Your application was saved successfully, but the email notification could not be sent.";
-
-                }
+                emailResult = await sendAuditionEmails(
+                    application
+                );
 
             } catch (emailError) {
 
                 console.error(
-                    "STARDUST notification error:",
+                    "STARDUST email error:",
                     emailError
                 );
 
-                emailNotice =
-                    " Your application was saved successfully, but the email notification could not be sent.";
+                emailResult = {
+                    success: false
+                };
 
             }
 
 
-            // ======================================
-            // PERSONALIZED CONFIRMATION MESSAGE
-            // ======================================
+            /* ======================================
+               STEP 3: DISPLAY SUCCESS MESSAGE
+            ====================================== */
 
             confirmationSummary.textContent =
 
                 "Thank you, " +
                 application.creator_name +
-
                 "! Your application for " +
                 application.oc_name +
-
                 " has been successfully received by STARDUST ENTERTAINMENT. " +
-
-                "Our team will review your submission. " +
-
-                "Thank you for sharing your original idol character with us." +
-
-                emailNotice;
+                "Our team will review your submission.";
 
 
-            // ======================================
-            // HIDE AUDITION FORM
-            // ======================================
+            /* EMAIL STATUS */
+
+            if (emailResult.success) {
+
+                confirmationEmailStatus.textContent =
+
+                    "Your application has been recorded and the email notification process has completed.";
+
+            } else {
+
+                confirmationEmailStatus.textContent =
+
+                    "Your application has been successfully recorded. However, the email notification could not be completed. Your submission is still saved.";
+
+            }
+
+
+            /* ======================================
+               STEP 4: HIDE FORM
+            ====================================== */
 
             auditionForm.hidden = true;
 
 
-            // ======================================
-            // SHOW APPLICATION CONFIRMATION
-            // ======================================
+            /* ======================================
+               STEP 5: SHOW CONFIRMATION
+            ====================================== */
 
             auditionConfirmation.hidden = false;
 
 
-            // ======================================
-            // SCROLL TO CONFIRMATION
-            // ======================================
+            /* ======================================
+               STEP 6: SCROLL TO CONFIRMATION
+            ====================================== */
 
             auditionConfirmation.scrollIntoView({
 
@@ -270,92 +434,77 @@ if (
 
         } catch (error) {
 
-            // ======================================
-            // SUBMISSION ERROR
-            // ======================================
+            /* ======================================
+               DATABASE SUBMISSION ERROR
+            ====================================== */
 
             console.error(
-                "Supabase submission error:",
+                "STARDUST audition submission error:",
                 error
             );
 
-            alert(
-                "Submission Error: " +
 
-                (error.message || "Unknown error") +
-
-                (error.details
-                    ? "\nDetails: " + error.details
-                    : "") +
-
-                (error.hint
-                    ? "\nHint: " + error.hint
-                    : "")
+            showAuditionError(
+                "We could not submit your application. " +
+                "Please check your connection and try again. " +
+                "If the problem continues, please contact STARDUST ENTERTAINMENT."
             );
+
 
         } finally {
 
-            // ======================================
-            // RESTORE SUBMIT BUTTON
-            // ======================================
+            isSubmitting = false;
 
-            submitButton.disabled = false;
-
-            submitButton.innerHTML = originalButtonText;
+            setSubmitButtonLoading(false);
 
         }
 
-    });
+    }
+);
 
 
-    // ======================================
-    // SUBMIT ANOTHER CHARACTER
-    // ======================================
+/* ==========================================
+   08. SUBMIT ANOTHER CHARACTER
+========================================== */
 
-    submitAnotherBtn.addEventListener("click", function() {
+submitAnotherBtn.addEventListener(
+    "click",
+    function() {
 
-        // ======================================
-        // RESET PREVIOUS APPLICATION
-        // ======================================
+        /* RESET FORM */
 
         auditionForm.reset();
 
 
-        // ======================================
-        // CLEAR OLD CONFIRMATION MESSAGE
-        // ======================================
+        /* CLEAR OLD MESSAGES */
+
+        clearAuditionError();
 
         confirmationSummary.textContent =
             "Thank you for your submission!";
 
+        confirmationEmailStatus.textContent =
+            "Your application has been recorded.";
 
-        // ======================================
-        // HIDE CONFIRMATION SECTION
-        // ======================================
+
+        /* HIDE CONFIRMATION */
 
         auditionConfirmation.hidden = true;
 
 
-        // ======================================
-        // SHOW NEW AUDITION FORM
-        // ======================================
+        /* SHOW FORM */
 
         auditionForm.hidden = false;
 
 
-        // ======================================
-        // RESTORE SUBMIT BUTTON
-        // ======================================
+        /* RESTORE BUTTON */
 
-        submitButton.disabled = false;
+        isSubmitting = false;
 
-        submitButton.innerHTML =
-            'SUBMIT AUDITION <span>→</span>';
+        setSubmitButtonLoading(false);
 
 
-        // ======================================
-        // SCROLL TO NEW FORM
-        // ======================================
+        /* SCROLL TO FORM */
 
         auditionForm.scrollIntoView({
 
@@ -365,17 +514,14 @@ if (
 
         });
 
-    });
+    }
+);
 
 
-} else {
+/* ==========================================
+   09. INITIALIZE AUDITION PAGE
+========================================== */
 
-    // ======================================
-    // HTML ELEMENT ERROR
-    // ======================================
-
-    console.error(
-        "STARDUST audition page: One or more required HTML elements are missing."
-    );
-
-}
+console.log(
+    "STARDUST ENTERTAINMENT audition system initialized."
+);
